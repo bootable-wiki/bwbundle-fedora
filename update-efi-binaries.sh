@@ -143,8 +143,8 @@ curl -fL "$BASE/Optional/DB/amd64/DBUpdateOROM2023.bin" -o certs/db/3DBUpdateORO
 curl -fL "$BASE/DBX/amd64/DBXUpdate.bin"               -o certs/dbx/4DBXUpdate.auth
 
 # DBX updates (revoke 2011 + SVN)
-curl -fL "$BASE/Optional/DBX/amd64/DBXUpdateSVN.bin"   -o certs/dbx/5DBXUpdateSVN.auth
-curl -fL "$BASE/Optional/DBX/amd64/DBXUpdate2024.bin"  -o certs/dbx/6DBXUpdate2024.auth
+curl -fL "$BASE/Optional/DBX/DBXUpdateSVN.bin"   -o certs/dbx/5DBXUpdateSVN.auth
+curl -fL "$BASE/Optional/DBX/DBXUpdate2024.bin"  -o certs/dbx/6DBXUpdate2024.auth
 
 # ---- 5. Build release zip ----
 export TZ=America/Los_Angeles
