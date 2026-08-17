@@ -31,7 +31,7 @@ jobs:
           ZIP_NAME=$(ls bwbundle_fedora_alpha_*.zip)
           echo "ZIP_NAME=$ZIP_NAME" >> $GITHUB_ENV
 
-          DATETIME=${ZIP_NAME#bwbundle-fedora-alpha_}
+          DATETIME=${ZIP_NAME#bwbundle_fedora_alpha_}
           DATETIME=${DATETIME%.zip}
           echo "DATETIME=$DATETIME" >> $GITHUB_ENV
 
