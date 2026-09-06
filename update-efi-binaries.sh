@@ -131,20 +131,16 @@ cp "$tmp/efitools/usr/lib/efitools/x86_64-linux-gnu/KeyTool.efi" KeyTool.efi
 # to add the 2023 DB certificates without needing Setup Mode.
 # Note: KEK 2023 updates are OEM PK-signed so not included here.
 echo ">>> Secure Boot 2023 certificate packages"
-mkdir -p certs/db certs/dbx
+mkdir -p certs/db
 BASE="https://github.com/microsoft/secureboot_objects/raw/main/PostSignedObjects"
 
 # DB updates (3x 2023 certificates)
-curl -fL "$BASE/Optional/DB/amd64/DBUpdate2024.bin"    -o certs/db/1DBUpdate2024.auth
-curl -fL "$BASE/Optional/DB/amd64/DBUpdate3P2023.bin"  -o certs/db/2DBUpdate3P2023.auth
-curl -fL "$BASE/Optional/DB/amd64/DBUpdateOROM2023.bin" -o certs/db/3DBUpdateOROM2023.auth
+curl -fL "$BASE/Optional/DB/DBUpdate2024.bin"    -o certs/db/1DBUpdate2024.auth
+curl -fL "$BASE/Optional/DB/DBUpdate3P2023.bin"  -o certs/db/2DBUpdate3P2023.auth
+curl -fL "$BASE/Optional/DB/DBUpdateOROM2023.bin" -o certs/db/3DBUpdateOROM2023.auth
 
-# Standard DBX (current revocation list)
-curl -fL "$BASE/DBX/amd64/DBXUpdate.bin"               -o certs/dbx/4DBXUpdate.auth
-
-# DBX updates (revoke 2011 + SVN)
-curl -fL "$BASE/Optional/DBX/DBXUpdateSVN.bin"   -o certs/dbx/5DBXUpdateSVN.auth
-curl -fL "$BASE/Optional/DBX/DBXUpdate2024.bin"  -o certs/dbx/6DBXUpdate2024.auth
+# DBX updates intentionally not shipped: applying DBX revocations without
+# the matching DB update can leave the system unbootable (see microsoft/secureboot_objects README).
 
 # ---- 5. Build release zip ----
 export TZ=America/Los_Angeles
